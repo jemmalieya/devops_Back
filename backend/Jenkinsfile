@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -22,16 +21,16 @@ pipeline {
             }
         }
 
-        // Stage 2 : Generation du livrable
-        stage('Generation du livrable') {
+        // Stage 2 : Tests et generation du livrable
+        stage('Tests et generation du livrable') {
             steps {
                 dir('backend') {
-                    sh 'mvn clean package -DskipTests'
+                    sh 'mvn clean verify'
                 }
             }
         }
 
-        // Stage 3 : Analyse de la qualite avec SonarQube
+        // Stage 3 : Analyse SonarQube
         stage('Analyse SonarQube') {
             steps {
                 dir('backend') {
@@ -52,7 +51,7 @@ pipeline {
         }
 
         // Stage 5 : Push de l'image sur Docker Hub
-        stage('Push de l image sur Docker Hub') {
+        stage('Push de l image Docker Hub') {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-credentials',
@@ -71,6 +70,11 @@ pipeline {
     }
 
     post {
+        always {
+            junit testResults: 'backend/target/surefire-reports/*.xml',
+                  allowEmptyResults: true
+        }
+
         success {
             archiveArtifacts artifacts: 'backend/target/*.jar',
                              fingerprint: true
