@@ -31,7 +31,18 @@ pipeline {
             }
         }
 
-            // Stage 3 : Creation de l'image Docker
+        // Stage 3 : Analyse de la qualite avec SonarQube
+        stage('Analyse SonarQube') {
+            steps {
+                dir('backend') {
+                    withSonarQubeEnv('SonarQube') {
+                        sh 'mvn sonar:sonar -Dsonar.projectKey=Student-Management-Backend'
+                    }
+                }
+            }
+        }
+
+        // Stage 4 : Creation de l'image Docker
         stage('Creation de l image Docker') {
             steps {
                 dir('backend') {
@@ -40,7 +51,7 @@ pipeline {
             }
         }
 
-        // Stage 4 : Push de l'image sur Docker Hub
+        // Stage 5 : Push de l'image sur Docker Hub
         stage('Push de l image sur Docker Hub') {
             steps {
                 withCredentials([usernamePassword(
