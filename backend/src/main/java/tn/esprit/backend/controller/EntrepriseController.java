@@ -19,6 +19,7 @@ public class EntrepriseController {
 
     @PostMapping("/add")
     public Entreprise addEntreprise(@RequestBody EntrepriseCreateRequest request) {
+    
         Entreprise entreprise = new Entreprise();
         entreprise.setNom(request.nom());
         entreprise.setAdresse(request.adresse());
