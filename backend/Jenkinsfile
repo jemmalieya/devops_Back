@@ -31,15 +31,15 @@ pipeline {
         }
 
         // Stage 3 : Analyse SonarQube
-        stage('Analyse SonarQube') {
-            steps {
-                dir('backend') {
-                    withSonarQubeEnv('SonarQube') {
-                        sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=Student-Management-Backend'
-                    }
-                }
+       stage('Analyse SonarQube') {
+    steps {
+        dir('backend') {
+            withSonarQubeEnv('SonarQube') {
+                sh 'mvn sonar:sonar -Dsonar.projectKey=Student-Management-Backend'
             }
         }
+    }
+}
 
         // Stage 4 : Creation de l'image Docker
         stage('Creation de l image Docker') {
